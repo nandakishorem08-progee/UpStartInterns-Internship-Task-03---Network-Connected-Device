@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "author": "Nandakishore M",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -9.6, "left": 62.44, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": 29.1, "left": -159, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 35,
+      "left": 211.2,
+      "attrs": { "color": "green", "xray": "1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v67.2", "h153.6", "v-192" ] ],
+    [ "dht1:SDA", "esp:15", "green", [ "v134.4", "h403.3", "v-124.8" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v38.4", "h76.8", "v-144" ] ],
+    [ "btn1:2.l", "esp:4", "green", [ "h-28.8", "v29" ] ],
+    [ "esp:GND.2", "btn1:1.r", "black", [ "v-9.6", "h115.2" ] ]
+  ],
+  "dependencies": {}
+}
